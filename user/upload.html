@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Resume - ATS</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/user.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  </script>
+</head>
+<body data-page="upload">
+
+<div class="user-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">ATS</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link" data-page="dashboard">
+        <span class="sidebar-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="upload.html" class="sidebar-link active" data-page="upload">
+        <span class="sidebar-icon">📄</span>
+        <span>Upload Resume</span>
+      </a>
+      <a href="history.html" class="sidebar-link" data-page="history">
+        <span class="sidebar-icon">📋</span>
+        <span>My History</span>
+      </a>
+    </nav>
+    <div class="sidebar-logout">
+      <button class="btn btn-danger logout-btn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <h2 class="topbar-title">Upload Resume</h2>
+      <button class="hamburger" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="topbar-user">
+        <div class="user-avatar"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="stepper">
+        <div class="stepper-item active" data-step="1">
+          <div class="stepper-circle">1</div>
+          <div class="stepper-label">Select Job</div>
+        </div>
+        <div class="stepper-item" data-step="2">
+          <div class="stepper-circle">2</div>
+          <div class="stepper-label">Upload File</div>
+        </div>
+        <div class="stepper-item" data-step="3">
+          <div class="stepper-circle">3</div>
+          <div class="stepper-label">Review & Submit</div>
+        </div>
+      </div>
+
+      <div class="upload-section active" data-step="1">
+        <h3>Step 1: Select Job Role</h3>
+        
+        <div class="form-group">
+          <label for="jobSelect">Choose a Job Role</label>
+          <select id="jobSelect" required>
+            <option value="">Select a Job Role...</option>
+          </select>
+        </div>
+
+        <div id="jobDescription" style="margin-top: 20px;"></div>
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+          <button type="button" id="step1NextBtn" class="btn btn-primary">Next →</button>
+        </div>
+      </div>
+
+      <div class="upload-section hidden" data-step="2">
+        <h3>Step 2: Upload Resume</h3>
+
+        <div id="dropZone" class="drop-zone">
+          <div class="drop-zone-icon">📤</div>
+          <div class="drop-zone-text">Drag and drop your resume here</div>
+          <div class="drop-zone-hint">or click to browse</div>
+        </div>
+        <input type="file" id="resumeFile" class="hidden-file-input" accept=".pdf,.docx,.txt">
+
+        <div id="fileInfo"></div>
+
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+          <button type="button" id="step2PrevBtn" class="btn btn-secondary">← Previous</button>
+          <button type="button" id="step2NextBtn" class="btn btn-primary" style="flex: 1;">Next →</button>
+        </div>
+      </div>
+
+      <div class="upload-section hidden" data-step="3">
+        <h3>Step 3: Review & Submit</h3>
+
+        <div class="file-preview">
+          <h4>Submission Details</h4>
+          <div class="preview-item">
+            <span class="preview-label">Job Role:</span>
+            <span class="preview-value" id="reviewJobTitle">Not selected</span>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">File Name:</span>
+            <span class="preview-value" id="reviewFileName">Not selected</span>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Threshold:</span>
+            <span class="preview-value" id="reviewThreshold">-</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+          <button type="button" id="step3PrevBtn" class="btn btn-secondary">← Previous</button>
+          <button id="analyzeBtn" class="btn btn-primary" style="flex: 1;">Analyze Resume</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/user.js"></script>
+</body>
+</html>

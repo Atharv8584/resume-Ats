@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submissions - ATS Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="admin-submissions">
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div class="admin-sidebar-logo">ATS Admin</div>
+    </div>
+    <nav class="admin-sidebar-nav">
+      <a href="dashboard.html" class="admin-sidebar-link" data-page="admin-dashboard">
+        <span class="admin-sidebar-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="jobs.html" class="admin-sidebar-link" data-page="admin-jobs">
+        <span class="admin-sidebar-icon">💼</span>
+        <span>Job Roles</span>
+      </a>
+      <a href="users.html" class="admin-sidebar-link" data-page="admin-users">
+        <span class="admin-sidebar-icon">👥</span>
+        <span>Users</span>
+      </a>
+      <a href="submissions.html" class="admin-sidebar-link active" data-page="admin-submissions">
+        <span class="admin-sidebar-icon">📋</span>
+        <span>Submissions</span>
+      </a>
+    </nav>
+    <div class="admin-sidebar-logout">
+      <button class="btn btn-danger admin-logout-btn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main-content">
+    <div class="admin-topbar">
+      <h2 class="admin-topbar-title">Submissions</h2>
+      <button class="hamburger" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="admin-topbar-user"></div>
+    </div>
+
+    <div class="admin-content">
+      <!-- Export Button -->
+      <button id="exportCsvBtn" class="btn btn-primary export-btn">📥 Export CSV</button>
+
+      <!-- Filters -->
+      <div class="submissions-filters">
+        <select id="submissionJobFilter">
+          <option value="">All Jobs</option>
+        </select>
+        <select id="submissionStatusFilter">
+          <option value="">All Status</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Not Shortlisted">Not Shortlisted</option>
+        </select>
+        <input type="text" id="candidateSearch" placeholder="Search by candidate name...">
+      </div>
+
+      <!-- Submissions Table -->
+      <div class="submissions-table-container">
+        <table id="submissionsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidate</th>
+              <th>Job Role</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>File</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Submission Modal -->
+<div id="submissionModal" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close">&times;</button>
+    
+    <div class="submission-modal-header">
+      <h3>Submission Details</h3>
+    </div>
+
+    <div class="submission-meta">
+      <div class="submission-meta-item">
+        <div class="submission-meta-label">Candidate</div>
+        <div class="submission-meta-value" id="submissionCandidate"></div>
+      </div>
+      <div class="submission-meta-item">
+        <div class="submission-meta-label">Email</div>
+        <div class="submission-meta-value" id="submissionEmail"></div>
+      </div>
+      <div class="submission-meta-item">
+        <div class="submission-meta-label">Job Role</div>
+        <div class="submission-meta-value" id="submissionJob"></div>
+      </div>
+      <div class="submission-meta-item">
+        <div class="submission-meta-label">File</div>
+        <div class="submission-meta-value" id="submissionFile"></div>
+      </div>
+      <div class="submission-meta-item">
+        <div class="submission-meta-label">Submitted</div>
+        <div class="submission-meta-value" id="submissionDate"></div>
+      </div>
+    </div>
+
+    <!-- Gauge -->
+    <div class="submission-gauge" id="submissionGaugeContainer"></div>
+
+    <!-- Keywords -->
+    <div class="submission-keywords">
+      <div class="keywords-section">
+        <h4>✓ Matched Keywords</h4>
+        <div class="keywords-list" id="submissionMatchedKeywords"></div>
+      </div>
+      <div class="keywords-section">
+        <h4>✗ Missing Keywords</h4>
+        <div class="keywords-list" id="submissionMissingKeywords"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

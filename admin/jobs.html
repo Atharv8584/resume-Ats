@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Roles - ATS Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="admin-jobs">
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div class="admin-sidebar-logo">ATS Admin</div>
+    </div>
+    <nav class="admin-sidebar-nav">
+      <a href="dashboard.html" class="admin-sidebar-link" data-page="admin-dashboard">
+        <span class="admin-sidebar-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="jobs.html" class="admin-sidebar-link active" data-page="admin-jobs">
+        <span class="admin-sidebar-icon">💼</span>
+        <span>Job Roles</span>
+      </a>
+      <a href="users.html" class="admin-sidebar-link" data-page="admin-users">
+        <span class="admin-sidebar-icon">👥</span>
+        <span>Users</span>
+      </a>
+      <a href="submissions.html" class="admin-sidebar-link" data-page="admin-submissions">
+        <span class="admin-sidebar-icon">📋</span>
+        <span>Submissions</span>
+      </a>
+    </nav>
+    <div class="admin-sidebar-logout">
+      <button class="btn btn-danger admin-logout-btn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main-content">
+    <div class="admin-topbar">
+      <h2 class="admin-topbar-title">Manage Job Roles</h2>
+      <button class="hamburger" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="admin-topbar-user"></div>
+    </div>
+
+    <div class="admin-content">
+      <div class="jobs-layout">
+        <!-- Jobs List -->
+        <div class="jobs-list" id="jobsList">
+        </div>
+
+        <!-- Add/Edit Job Form -->
+        <form class="job-form" id="jobForm">
+          <h3>Add New Job</h3>
+
+          <div class="form-group">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" placeholder="Full Stack Developer" required>
+          </div>
+
+          <div class="form-group">
+            <label for="jobDescription">Description</label>
+            <textarea id="jobDescription" placeholder="Job description..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="jobThreshold">Threshold (%)</label>
+            <input type="number" id="jobThreshold" min="0" max="100" placeholder="60" required>
+          </div>
+
+          <div class="form-group">
+            <label>Required Keywords</label>
+            <div class="keyword-input-container">
+              <input type="text" id="keywordInput" placeholder="Add a skill...">
+              <button type="button" id="keywordAddBtn" class="btn btn-primary">Add</button>
+            </div>
+            <div class="keyword-chips" id="keywordChips"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Job</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

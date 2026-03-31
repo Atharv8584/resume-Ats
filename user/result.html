@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results - ATS</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/user.css">
+</head>
+<body data-page="result">
+
+<div class="user-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">ATS</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link" data-page="dashboard">
+        <span class="sidebar-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="upload.html" class="sidebar-link" data-page="upload">
+        <span class="sidebar-icon">📄</span>
+        <span>Upload Resume</span>
+      </a>
+      <a href="history.html" class="sidebar-link" data-page="history">
+        <span class="sidebar-icon">📋</span>
+        <span>My History</span>
+      </a>
+    </nav>
+    <div class="sidebar-logout">
+      <button class="btn btn-danger logout-btn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <h2 class="topbar-title">Results</h2>
+      <button class="hamburger" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="topbar-user">
+        <div class="user-avatar"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="result-container">
+        <!-- Header -->
+        <div class="result-header">
+          <h1 id="resultJobTitle"></h1>
+          <p class="result-job" id="resultJobMeta"></p>
+        </div>
+
+        <!-- Gauge -->
+        <div class="gauge-container" id="gauge"></div>
+
+        <!-- Status Badge -->
+        <div id="statusBadge" class="status-badge"></div>
+
+        <!-- Keywords -->
+        <div class="keywords-container">
+          <div class="keywords-section">
+            <h4>✓ Matched Keywords</h4>
+            <div class="keywords-list" id="matchedKeywords"></div>
+          </div>
+          <div class="keywords-section">
+            <h4>✗ Missing Keywords</h4>
+            <div class="keywords-list" id="missingKeywords"></div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+          <h4>Overall Score</h4>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Skill Gap Advisor -->
+        <div class="skill-gap">
+          <h4>📚 Skill Gap Advisor</h4>
+          <ul class="skill-gap-list"></ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="result-actions">
+          <button id="downloadPdf" class="btn btn-secondary">📥 Download as PDF</button>
+          <button id="uploadAnother" class="btn btn-primary">📤 Upload Another</button>
+          <button id="viewHistory" class="btn btn-secondary">📋 View History</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/user.js"></script>
+</body>
+</html>
