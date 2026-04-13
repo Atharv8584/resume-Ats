@@ -176,21 +176,43 @@ function initAuthPage() {
   const registerForm = document.getElementById('registerForm');
   const loginTab = document.getElementById('loginTab');
   const registerTab = document.getElementById('registerTab');
+  const loginTabFooter = document.getElementById('loginTabFooter');
+  const registerTabFooter = document.getElementById('registerTabFooter');
 
-  // Tab switching
-  loginTab.addEventListener('click', () => {
+  function showLoginView() {
     loginTab.classList.add('active');
     registerTab.classList.remove('active');
+    if (loginTabFooter && registerTabFooter) {
+      loginTabFooter.classList.add('active');
+      registerTabFooter.classList.remove('active');
+    }
     loginForm.classList.add('active');
     registerForm.classList.remove('active');
-  });
+  }
 
-  registerTab.addEventListener('click', () => {
+  function showRegisterView() {
     registerTab.classList.add('active');
     loginTab.classList.remove('active');
+    if (loginTabFooter && registerTabFooter) {
+      registerTabFooter.classList.add('active');
+      loginTabFooter.classList.remove('active');
+    }
     registerForm.classList.add('active');
     loginForm.classList.remove('active');
-  });
+  }
+
+  // Tab switching
+  loginTab.addEventListener('click', showLoginView);
+
+  registerTab.addEventListener('click', showRegisterView);
+
+  if (loginTabFooter) {
+    loginTabFooter.addEventListener('click', showLoginView);
+  }
+
+  if (registerTabFooter) {
+    registerTabFooter.addEventListener('click', showRegisterView);
+  }
 
   // Login Form
   if (loginForm) {

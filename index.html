@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">e
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ATS - Login</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/auth.css">
@@ -11,11 +11,6 @@
 
 <div class="auth-container">
   <div class="auth-card">
-    <div class="auth-header">
-      <h1>Resume ATS</h1>
-      <p>Applicant Tracking System</p>
-    </div>
-
     <div class="auth-tabs">
       <button class="auth-tab active" id="loginTab">Login</button>
       <button class="auth-tab" id="registerTab">Register</button>
@@ -24,6 +19,11 @@
     <div class="auth-content">
       <!-- Login Form -->
       <form id="loginForm" class="auth-form active">
+        <div class="auth-form-title">
+          <h3>Login</h3>
+          <p>Enter your details to get started.</p>
+        </div>
+
         <div class="demo-credentials">
           <strong>Demo Admin Credentials:</strong>
           <code>devang@gmail.com / 123</code>
@@ -42,12 +42,17 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Login</button>
+        <p class="auth-note">Secure sign-in with instant access to dashboard.</p>
       </form>
 
       <!-- Register Form -->
       <form id="registerForm" class="auth-form">
         <div id="registerError" class="auth-message error"></div>
         <div id="registerSuccess" class="auth-message success"></div>
+        <div class="auth-form-title">
+          <h3>Register</h3>
+          <p>Enter your details to get started.</p>
+        </div>
 
         <div class="form-group">
           <label for="registerName">Full Name</label>
@@ -62,6 +67,7 @@
         <div class="form-group">
           <label for="registerPassword">Password</label>
           <input type="password" id="registerPassword" placeholder="Password" required>
+          <small class="form-hint">Use at least 8 characters for better security.</small>
         </div>
 
         <div class="form-group">
@@ -70,11 +76,14 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Create Account</button>
+        <p class="auth-note">Your details stay private and are stored locally.</p>
       </form>
     </div>
 
     <div class="auth-footer">
-      By using this system, you agree to our terms and conditions.
+      <span class="auth-footer-text">Need another view?</span>
+      <button class="auth-footer-tab active" id="loginTabFooter" type="button">Login</button>
+      <button class="auth-footer-tab" id="registerTabFooter" type="button">Register</button>
     </div>
   </div>
 </div>
