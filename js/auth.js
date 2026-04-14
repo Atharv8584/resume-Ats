@@ -178,6 +178,43 @@ function initAuthPage() {
   const registerTab = document.getElementById('registerTab');
   const loginTabFooter = document.getElementById('loginTabFooter');
   const registerTabFooter = document.getElementById('registerTabFooter');
+  const loginTypeTabs = document.getElementById('loginTypeTabs');
+  const demoCredentials = document.querySelector('.demo-credentials');
+  const demoCredentialsTitle = document.getElementById('demoCredentialsTitle');
+  const demoCredentialsValue = document.getElementById('demoCredentialsValue');
+  let selectedLoginType = 'admin';
+  let activeAuthView = 'login';
+
+  function updateLoginModeUI() {
+    if (!demoCredentials) return;
+    demoCredentials.classList.remove('hidden');
+    if (selectedLoginType === 'user') {
+      if (demoCredentialsTitle) demoCredentialsTitle.textContent = 'Demo User Credentials:';
+      if (demoCredentialsValue) demoCredentialsValue.textContent = 'user@example.com / password123';
+      return;
+    }
+
+    if (demoCredentialsTitle) demoCredentialsTitle.textContent = 'Demo Admin Credentials:';
+    if (demoCredentialsValue) demoCredentialsValue.textContent = 'devang@gmail.com / 123';
+  }
+
+  function switchAuthForm(targetView, directionClass) {
+    if (activeAuthView === targetView) return;
+
+    const showLogin = targetView === 'login';
+    loginForm.classList.toggle('active', showLogin);
+    registerForm.classList.toggle('active', !showLogin);
+
+    const enteringForm = showLogin ? loginForm : registerForm;
+    enteringForm.classList.remove('motion-in-left', 'motion-in-right');
+    enteringForm.classList.add(directionClass);
+
+    enteringForm.addEventListener('animationend', () => {
+      enteringForm.classList.remove(directionClass);
+    }, { once: true });
+
+    activeAuthView = targetView;
+  }
 
   function showLoginView() {
     loginTab.classList.add('active');
@@ -186,8 +223,7 @@ function initAuthPage() {
       loginTabFooter.classList.add('active');
       registerTabFooter.classList.remove('active');
     }
-    loginForm.classList.add('active');
-    registerForm.classList.remove('active');
+    switchAuthForm('login', 'motion-in-left');
   }
 
   function showRegisterView() {
@@ -197,8 +233,7 @@ function initAuthPage() {
       registerTabFooter.classList.add('active');
       loginTabFooter.classList.remove('active');
     }
-    registerForm.classList.add('active');
-    loginForm.classList.remove('active');
+    switchAuthForm('register', 'motion-in-right');
   }
 
   // Tab switching
@@ -214,6 +249,25 @@ function initAuthPage() {
     registerTabFooter.addEventListener('click', showRegisterView);
   }
 
+  if (loginTypeTabs) {
+    const typeButtons = loginTypeTabs.querySelectorAll('.login-type-tab');
+    typeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedLoginType = btn.dataset.loginType || 'admin';
+        typeButtons.forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        updateLoginModeUI();
+        const loginError = document.getElementById('loginError');
+        if (loginError) {
+          loginError.classList.remove('show');
+          loginError.textContent = '';
+        }
+      });
+    });
+  }
+
+  updateLoginModeUI();
+
   // Login Form
   if (loginForm) {
     loginForm.addEventListener('submit', (e) => {
@@ -221,23 +275,31 @@ function initAuthPage() {
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
       const errorMsg = document.getElementById('loginError');
+      errorMsg.classList.remove('show');
+      errorMsg.textContent = '';
 
-      // Hardcoded admin check
-      if (email === 'devang@gmail.com' && password === '123') {
-        const session = {
-          id: 'admin',
-          fullName: 'Devang Patel',
-          email: 'devang@gmail.com',
-          role: 'admin'
-        };
-        saveSession(session);
-        window.location.href = '/admin/dashboard.html';
+      if (selectedLoginType === 'admin') {
+        // Hardcoded admin check
+        if (email === 'devang@gmail.com' && password === '123') {
+          const session = {
+            id: 'admin',
+            fullName: 'Devang Patel',
+            email: 'devang@gmail.com',
+            role: 'admin'
+          };
+          saveSession(session);
+          window.location.href = '/admin/dashboard.html';
+          return;
+        }
+
+        errorMsg.textContent = 'Invalid admin credentials';
+        errorMsg.classList.add('show');
         return;
       }
 
-      // Check registered users
+      // User login flow
       const users = getUsers();
-      const user = users.find(u => u.email === email);
+      const user = users.find(u => u.email === email && u.role === 'user');
 
       if (!user) {
         errorMsg.textContent = 'Invalid email or password';

@@ -69,6 +69,66 @@ function setupLayout() {
     userAvatar.textContent = session.fullName.charAt(0).toUpperCase();
   }
 
+  const topbarUser = document.querySelector('.topbar-user');
+  if (topbarUser && !topbarUser.querySelector('.profile-dropdown')) {
+    topbarUser.classList.add('profile-menu');
+    topbarUser.setAttribute('role', 'button');
+    topbarUser.setAttribute('tabindex', '0');
+    topbarUser.setAttribute('aria-expanded', 'false');
+    topbarUser.setAttribute('aria-label', 'Open profile menu');
+
+    const dropdown = document.createElement('div');
+    dropdown.className = 'profile-dropdown';
+    dropdown.innerHTML = `
+      <div class="profile-dropdown-name">${session.fullName}</div>
+      <div class="profile-dropdown-email">${session.email}</div>
+      <button type="button" class="btn btn-danger btn-small profile-logout-btn">Logout</button>
+    `;
+    topbarUser.appendChild(dropdown);
+
+    const closeDropdown = () => {
+      topbarUser.classList.remove('open');
+      topbarUser.setAttribute('aria-expanded', 'false');
+    };
+
+    const toggleDropdown = () => {
+      const willOpen = !topbarUser.classList.contains('open');
+      topbarUser.classList.toggle('open');
+      topbarUser.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    };
+
+    topbarUser.addEventListener('click', (e) => {
+      if (e.target.closest('.profile-logout-btn')) {
+        logout();
+        return;
+      }
+
+      if (e.target.closest('.profile-dropdown')) {
+        return;
+      }
+
+      if (e.target.closest('.user-avatar')) {
+        toggleDropdown();
+      }
+    });
+
+    topbarUser.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleDropdown();
+      }
+      if (e.key === 'Escape') {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!topbarUser.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+  }
+
   const sidebarLinks = document.querySelectorAll('.sidebar-link');
   const currentPage = document.body.dataset.page;
   

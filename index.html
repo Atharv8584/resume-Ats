@@ -24,9 +24,14 @@
           <p>Enter your details to get started.</p>
         </div>
 
+        <div class="login-type-tabs" id="loginTypeTabs">
+          <button type="button" class="login-type-tab active" data-login-type="admin">Admin Login</button>
+          <button type="button" class="login-type-tab" data-login-type="user">User Login</button>
+        </div>
+
         <div class="demo-credentials">
-          <strong>Demo Admin Credentials:</strong>
-          <code>devang@gmail.com / 123</code>
+          <strong id="demoCredentialsTitle">Demo Admin Credentials:</strong>
+          <code id="demoCredentialsValue">devang@gmail.com / 123</code>
         </div>
 
         <div id="loginError" class="auth-message error"></div>
